@@ -3,41 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Under construction</title>
+  <title>Peter Chen</title>
+  <meta name="description" content="Homepage of Peter Chen">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&display=swap">
   <style>
-    :root { --bg: #fafafa; --fg: #1a1a1a; --muted: #666; --accent: #0969da; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    :root {
+      color-scheme: light dark;
+      --bg: #fff; --fg: #111; --link: #1a4f9c;
     }
-    * { box-sizing: border-box; margin: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181b; --fg: #e3e4e6; --link: #93b9f5;
+      }
+    }
+    * { box-sizing: border-box; }
+    /* Everything below is sized in rem, so this one line scales the whole page:
+       17px up to laptop widths, growing to 22px on very large displays. */
+    html { font-size: clamp(1.0625rem, 0.66rem + 0.45vw, 1.375rem); -webkit-text-size-adjust: 100%; }
     body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
+      margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      text-align: center;
+      font: 1rem/1.42 "Libertinus Serif", Palatino, Georgia, serif;
     }
-    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    p { color: var(--muted); margin-bottom: 1.5rem; }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      border: 1.5px solid var(--accent);
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
+    main { max-width: 56.471rem; margin: 0 auto; padding: 3.529rem 1.529rem; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+    header { text-align: center; margin-bottom: 2.235rem; }
+    h1 { font-size: 2.353rem; line-height: 1.1; margin: 0 0 0.471rem; }
+    header p { margin: 0 0 0.176rem; font-size: 1.059rem; }
+    .links a { margin: 0 0.353rem; }
+
+    .columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.353rem; }
+    section { display: flow-root; margin-bottom: 1.412rem; }
+    h2 { font-size: 1.118rem; margin: 0 0 0.412rem; }
+    .columns p { margin: 0 0 0.529rem; }
+    .photo { width: 6.941rem; height: auto; float: right; margin: 0.235rem 0 0.471rem 1.059rem; }
+
+    /* Papers are numbered [1], [2], ... automatically. */
+    .papers { list-style: none; margin: 0; padding: 0; counter-reset: paper; }
+    .papers li {
+      position: relative;
+      padding-left: 1.765rem;
+      margin-bottom: 0.588rem;
+      counter-increment: paper;
     }
-    a:hover { background: var(--accent); color: var(--bg); }
+    .papers li::before { content: "[" counter(paper) "]"; position: absolute; left: 0; }
+
+    @media (max-width: 720px) {
+      main { padding-top: 44px; }
+      .columns { grid-template-columns: 1fr; }
+      h1 { font-size: 1.941rem; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>🚧 Work in progress</h1>
-    <p>This site is under construction. Check back soon!</p>
-    <a href="https://github.com/peeda">View my GitHub →</a>
+    <header>
+      <h1>Peter Chen</h1>
+      <p>Undergrad in CS and math at Georgia Tech</p>
+      <p class="links">
+        <a href="mailto:pchen423@gatech.edu">pchen423@gatech.edu</a>
+        <a href="https://scholar.google.com/citations?user=SxDi4F4AAAAJ">Google Scholar</a>
+        <a href="https://github.com/peeda">GitHub</a>
+      </p>
+    </header>
+
+    <div class="columns">
+      <!-- Left column -->
+      <div>
+      <section>
+        <img class="photo" src="photo.jpg" width="118" height="142" alt="Peter Chen">
+        <p>I'm an undergraduate studying computer science and math at Georgia Tech where I'm doing research with Vidya Muthukumar on learning dynamics. I also work with Laxman Dhulipala at UMD on parallel algorithms, which started at the REU-CAAR program in summer 2026.</p>
+      </section>
+
+      <section>
+        <h2>Talks</h2>
+        <p><b>Finite-Precision Gram-Schmidt Walks</b>. <a href="https://sites.google.com/view/aco-student-seminar-gatech/previous-talks">Georgia Tech ACO Student Seminar</a>, October 2026.</p>
+      </section>
+
+      <section>
+        <h2>Teaching</h2>
+        <p>Teaching assistant, CS 1332: Data Structures and Algorithms, Georgia Tech. Spring 2025&ndash;present.</p>
+      </section>
+      </div>
+
+      <!-- Right column -->
+      <div>
+      <section>
+        <h2>Research</h2>
+        <ol class="papers">
+          <li>Peter Chen, Alexander Myrick, Laxman Dhulipala. <b>Brief Announcement: Multi-SSD Programming Can Be Fast and Ergonomic</b>. <em>SPAA 2027</em>, to appear.</li>
+          <li>Emile Anand, Peter Chen. <b>The Komlós Problem in Matrix-Multiplication Time</b>. <em>Preprint</em>, 2026. <a href="https://arxiv.org/abs/2610.20995">arXiv</a></li>
+          <li>Emile Anand, Jan van den Brand, Peter Chen. <b>Finite-Precision Gram-Schmidt Walks</b>. <em>Preprint</em>, 2026. <a href="https://arxiv.org/abs/2610.08562">arXiv</a></li>
+        </ol>
+      </section>
+      </div>
+    </div>
   </main>
 </body>
 </html>
